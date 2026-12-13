@@ -1,12 +1,14 @@
 ---
 import CallToBook from "../../components/CallToBook.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { citySchema } from "../../lib/schema";
 import PageHero from "../../components/PageHero.astro";
 ---
 
 <BaseLayout
+  jsonLd={citySchema("Killeen", "/areas/killeen")}
   title="Video Game Truck Rental in Killeen, TX | Team Battle Ready"
-  description="Gaming trailer rental in Killeen, Texas. Free travel in Killeen, Copperas Cove, Harker Heights, and Nolanville. Skirmish from $349 on weekdays."
+  description="Gaming trailer rental in Killeen, Texas. Free travel in Killeen, Copperas Cove, Harker Heights, and Nolanville. Parties from $349 any day."
 >
   <PageHero
     eyebrow="Killeen, Texas"

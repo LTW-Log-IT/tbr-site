@@ -9,9 +9,12 @@ interface Props {
   title: string;
   description: string;
   jsonLd?: unknown;
+  /** Absolute or root-relative image for link previews. Defaults to the logo plate. */
+  image?: string;
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, image = site.logo.plate } = Astro.props;
+const ogImage = new URL(image, site.url).href;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const blocks = Array.isArray(jsonLd) ? jsonLd : jsonLd == null ? [] : [jsonLd];
 const serialized = blocks.map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
@@ -34,7 +37,12 @@ const serialized = blocks.map((block) => JSON.stringify(block).replace(/</g, "\\
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${site.shortName} logo`} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
