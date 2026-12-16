@@ -1,6 +1,7 @@
 ---
 import CallToBook from "../../components/CallToBook.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { citySchema } from "../../lib/schema";
 import PageHero from "../../components/PageHero.astro";
 import { site, textDateHref } from "../../config/site";
 import { cities, type CityPage } from "../../data/cities";
@@ -22,7 +23,11 @@ interface Props {
 const { city } = Astro.props;
 ---
 
-<BaseLayout title={`${city.name} Gaming Trailer | Team Battle Ready`} description={city.description}>
+<BaseLayout
+  title={`Video Game Truck Rental in ${city.name}, TX | Team Battle Ready`}
+  description={city.description}
+  jsonLd={citySchema(city.name, `/areas/${city.slug}`)}
+>
   <PageHero
     eyebrow={`${city.name}, Texas`}
     title={city.title}
